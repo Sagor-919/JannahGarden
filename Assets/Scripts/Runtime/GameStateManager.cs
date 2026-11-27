@@ -69,6 +69,7 @@ namespace JannahGarden.Gameplay
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 
+#if !UNITY_EDITOR
         private void OnApplicationPause(bool paused)
         {
             if (paused)
@@ -77,11 +78,10 @@ namespace JannahGarden.Gameplay
 
         private void OnApplicationFocus(bool hasFocus)
         {
-#if !UNITY_EDITOR
             if (!hasFocus)
                 SetPaused(true);
-#endif
         }
+#endif
 
         private void OnDestroy()
         {
